@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+
+<body>
+
+
+<script>
+if(localStorage.getItem('role') !== 'admin'){
+window.location = 'login.html';
+}
+</script>
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+<h2><i class="fa-solid fa-database"></i> Portal</h2>
+
+
+<a href="#"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+<a href="upload.html"><i class="fa-solid fa-upload"></i> Upload</a>
+<a href="result.html"><i class="fa-solid fa-table"></i> Results</a>
+<a href="#" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+</div>
+
+
+<!-- MAIN -->
+<div class="main">
+
+
+<!-- NAVBAR -->
+<div class="navbar">
+<div>
+<i class="fa-solid fa-bars" onclick="toggleSidebar()"></i>
+<input type="text" placeholder="Search datasets..." class="search">
+</div>
+<div class="nav-right">
+<i class="fa-solid fa-bell notification"></i>
+<div class="profile">
+<i class="fa-solid fa-user"></i> Admin
+</div>
+</div>
+</div>
+
+
+<div class="container">
+
+
+<!-- STATISTICS -->
+<div class="dashboard">
+
+
+<div class="card">
+<h3>Total Records</h3>
+<p id="total">0</p>
+</div>
+
+
+<div class="card">
+<h3>Duplicates Removed</h3>
+<p id="duplicate">0</p>
+</div>
+
+
+<div class="card">
+<h3>Missing Values</h3>
+<p id="missing">0</p>
+</div>
+
+
+</div>
+
+
+<br>
+
+
+<!-- ANALYTICS -->
+<div class="card">
+<h3>Data Cleaning Analytics</h3>
+<canvas id="analyticsChart"></canvas>
+</div>
+
+
+</div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Animated Counter
+function animateValue(id, start, end, duration) {
+let range = end - start;
+let current = start;
+let increment = end > start ? 1 : -1;
+let stepTime = Math.abs(Math.floor(duration / range));
+
+
+let timer = setInterval(function() {
+current += increment;
+document.getElementById(id).innerText = current;
+if (current == end) clearInterval(timer);
+}, stepTime);
+}
+
+
+animateValue("total", 0, 120, 1000);
+animateValue("duplicate", 0, 15, 1000);
+animateValue("missing", 0, 8, 1000);
+
+
+// Chart
+const ctx = document.getElementById('analyticsChart');
+new Chart(ctx, {
+type: 'bar',
+data: {
+labels: ['Total Records','Duplicates Removed','Missing Values'],
+datasets: [{
+label: 'Analytics',
+data: [120,15,8]
+}]
+}
+});
+
+
+function logout(){
+localStorage.clear();
+window.location = 'login.html';
+}
+
+
+function toggleSidebar(){
+document.getElementById("sidebar").classList.toggle("collapsed");
+}
+</script>
+
+
+</body>
+</html>
